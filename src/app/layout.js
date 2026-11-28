@@ -12,12 +12,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://gauravandekta.vercel.app/"),
+  metadataBase: new URL("https://gauravandekta-v1.vercel.app/"),
 // gody pxwx qten ftor
   openGraph: {
     title: "Gaurav & Ekta",
     description: "Join as they begin their forever. 7 & 8 February, 2027",
-    url: "https://gauravandekta.vercel.app/",
+    url: "https://gauravandekta-v1.vercel.app/",
     siteName: "InviteArc",
     images: [
       {
@@ -38,7 +38,7 @@ export const metadata = {
   },
 
   other: {
-    "og:image:secure_url": "https://gauravandekta.vercel.app/og.jpg",
+    "og:image:secure_url": "https://gauravandekta-v1.vercel.app/og.jpg",
     "og:image:type": "image/jpg",
   },
 };
