@@ -187,8 +187,7 @@ export default function Wear() {
         <div className="w-full pl-3 md:pl-[120px] pr-3 md:pr-0">
           {/* Event Cards */}
           <div
-            ref={sliderRef}
-            onScroll={handleScroll}
+           
             className="flex justify-center gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:pr-[120px]"
           >
             <div className="flex-none w-[98%]  lg:w-[calc((100%-36px)/3)] snap-start">
@@ -248,15 +247,26 @@ export default function Wear() {
                   </div>
 
                   <div className="flex md:flex-col-1 flex-col-2 gap-4 pt-3 pb-5">
-                    <div className="bg-[#6F7558] rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#FBF7EF]">
-                      Google Maps
-                    </div>
-                    <div className="border-[#6F7558] border-1 rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#6F7558]">
+                   <a
+  href="https://maps.app.goo.gl/BEa8UXjhzofacxjN8"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="bg-[#6F7558] rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#FBF7EF] inline-block"
+>
+  Google Maps
+</a>
+                    <a
+  href="https://www.avanihotels.com/en/hua-hin/gallery"
+  target="_blank"
+  rel="noopener noreferrer" className="border-[#6F7558] border-1 rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#6F7558]">
                       Resort gallery
-                    </div>
-                    <div className="border-[#6F7558] border-1 rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#6F7558]">
+                    </a>
+                 <a
+  href="https://www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort+Thailand"
+  target="_blank"
+  rel="noopener noreferrer" className="border-[#6F7558] border-1 rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#6F7558]">
                       Resort directions
-                    </div>
+                    </a>
                   </div>
                 </div>
               </div>
