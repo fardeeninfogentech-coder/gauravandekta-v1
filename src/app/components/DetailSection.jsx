@@ -5,7 +5,13 @@ export default function DetailSection() {
         <img
           src="/assets/side_element1.png"
           alt="icon"
-          className="md:w-55 w-22"
+          className="md:w-55 w-22 md:block hidden"
+        />
+
+        <img
+          src="/assets/mobile_side_element1.webp"
+          alt="icon"
+          className="md:w-55 w-22 md:hidden"
         />
         <div className="text-center md:mt-0 mt-10">
           <h2 className=" flex  justify-center items-center  font-semibold md:gap-6 text-[#38372D] text-4xl md:text-5xl lg:text-[50px]">
@@ -19,7 +25,7 @@ export default function DetailSection() {
           </p>
 
           <p className="cormorant-garamond mt-2 text-[#38372D] font-medium md:text-xl text-[16px]">
-            we invite you to celebrate the wedding of
+            we invite you and your family to celebrate the wedding of
           </p>
 
           <h2 className="md:mt-8 mt-2 flex flex-col items-center  text-[#3D4A52] text-2xl md:text-4xl lg:text-[60px]">
@@ -46,7 +52,12 @@ export default function DetailSection() {
         <img
           src="/assets/side_element2.png"
           alt="icon"
-          className="md:w-55 w-22 object-contain"
+          className="md:w-55 w-22 object-contain md:block hidden"
+        />
+        <img
+          src="/assets/mobile_side_element2.webp"
+          alt="icon"
+          className="md:w-55 w-22 md:hidden"
         />
       </div>
     </>
