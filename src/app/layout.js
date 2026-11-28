@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   metadataBase: new URL("https://gauravandekta.vercel.app/"),
-
+// gody pxwx qten ftor
   openGraph: {
     title: "Gaurav & Ekta",
     description: "Join as they begin their forever. 7 & 8 February, 2027",
@@ -62,3 +62,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
