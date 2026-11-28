@@ -3,13 +3,31 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
+const RSVP_EVENTS = new Set([
+  "Welcome Lunch",
+  "Mehendi & Sangeet",
+  "Wedding",
+  "After-party",
+]);
+
 export async function POST(request) {
   try {
     const body = await request.json();
 
-    const { name, countryCode, phone, arrivalDetails, blessingMessage } = body;
+    const { name, countryCode, phone, events, cannotAttend } = body;
 
-    if (!name?.trim() || !countryCode?.trim() || !phone?.trim()) {
+    if (
+      typeof name !== "string" ||
+      !name.trim() ||
+      typeof countryCode !== "string" ||
+      !countryCode.trim() ||
+      typeof phone !== "string" ||
+      !phone.trim() ||
+      !Array.isArray(events) ||
+      !events.every((event) => RSVP_EVENTS.has(event)) ||
+      (cannotAttend !== true && events.length === 0) ||
+      (cannotAttend === true && events.length > 0)
+    ) {
       return NextResponse.json(
         { message: "Please fill in all required fields." },
         { status: 400 },
@@ -41,12 +59,8 @@ New Wedding RSVP
 
 Name: ${name.trim()}
 Phone: ${countryCode.trim()} ${phone.trim()}
-
-Arrival Details:
-${arrivalDetails?.trim() || "Not provided"}
-
-Blessing Message:
-${blessingMessage?.trim() || "Not provided"}
+Attendance: ${cannotAttend ? "Unable to attend" : "Attending"}
+Events: ${cannotAttend ? "None" : events.join(", ")}
       `,
     });
 

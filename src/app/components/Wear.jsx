@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import RSVPForm from "./RSVPForm";
 
 const events = [
   {
@@ -27,6 +28,18 @@ const events = [
 export default function Wear() {
   const sliderRef = useRef(null);
   const [active, setActive] = useState(0);
+  const [isRSVPOpen, setIsRSVPOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isRSVPOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsRSVPOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isRSVPOpen]);
 
   const scrollToCard = (index) => {
     const slider = sliderRef.current;
@@ -286,11 +299,39 @@ export default function Wear() {
           Kindly confirm your presence
         </p>
         <div className="flex flex-col-1 justify-center pt-3 pb-5 mt-2">
-          <div className="bg-[#6F7558] rounded-full px-8 py-2.5 text-[14px] cormorant-garamond text-[#FBF7EF]">
+          <button
+            type="button"
+            onClick={() => setIsRSVPOpen(true)}
+            className="bg-[#6F7558] rounded-full px-8 py-2.5 text-[14px] cormorant-garamond text-[#FBF7EF] cursor-pointer"
+          >
             Click here
-          </div>
+          </button>
         </div>
       </section>
+      {isRSVPOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="rsvp-title"
+          onClick={() => setIsRSVPOpen(false)}
+          className="fixed inset-0 z-[9998] flex items-center justify-center bg-[#261411]/55 p-4"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative max-h-[90vh] w-full max-w-[640px] overflow-y-auto rounded-xl bg-[#f6f1e6] p-5 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setIsRSVPOpen(false)}
+              aria-label="Close RSVP form"
+              className="absolute right-4 top-3 z-10 cursor-pointer text-[12px] text-black border border-[#cdcdcd] px-3 py-2 rounded-full"
+            >
+              X
+            </button>
+            <RSVPForm />
+          </div>
+        </div>
+      )}
       <h3 className="cormorant-garamond text-[15px] md:text-[18px] leading-tight text-[#38372D] pt-14 text-center">
         Gaurav & Ekta · 7 & 8 February 2027 · Avani+ Hua Hin Resort, Thailand
       </h3>
