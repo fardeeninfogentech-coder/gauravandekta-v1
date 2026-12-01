@@ -53,6 +53,32 @@ export default function Hero({ showText = false }) {
             </>
           )}
         </div>
+
+
+        <motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 1, duration: 1 }}
+  className="absolute bottom-25 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center z-20"
+>
+  <span className="text-[9px] md:text-[11px] tracking-[5px] font-light text-[#3D4A52] mb-4">
+    SCROLL
+  </span>
+
+  <motion.div
+    animate={{
+      scaleY: [0, 1, 0],
+      opacity: [0.3, 1, 0.3],
+    }}
+    transition={{
+      duration: 1.8,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    style={{ transformOrigin: "top" }}
+    className="w-[1px] h-8 md:h-12 bg-[#3D4A52]"
+  />
+</motion.div>
       </div>
 
       <div className="w-full block bg-[#F4EDDF] bg-cover text-center md:py-22 py-15">
