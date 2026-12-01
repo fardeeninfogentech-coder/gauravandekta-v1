@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-
+import RevealText from "./RevealText";
 const events = [
   {
     date: "Sunday · 7 February",
@@ -102,13 +102,14 @@ export default function Itinerary() {
 
   return (
     <>
+     <RevealText>
       <p className="cormorant-garamond text-[#38372D] font-medium md:text-5xl text-[36px] mt-26">
         The Wedding Itinerary
       </p>
       <p className="text-center cormorant-garamond text-[#38372D] font-medium text-[17px] md:text-xl md:mt-6 mt-4">
         All times are local to Hua Hin.
       </p>
-
+</RevealText>
       <section className="w-full bg-[#F8F1E6] py-10 md:py-14 overflow-hidden">
         <div className="w-full pl-3 md:pl-[120px] pr-3 md:pr-0">
           {/* Event Cards */}

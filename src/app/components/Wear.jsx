@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import RSVPForm from "./RSVPForm";
-
+import RevealText from "./RevealText";
 const events = [
   {
     title: "Mehendi & Sangeet",
@@ -88,10 +88,11 @@ export default function Wear() {
 
   return (
     <>
-      <p className="cormorant-garamond text-[#38372D] font-medium md:text-5xl text-[36px] mt-26">
-        What to wear?
-      </p>
-
+      <RevealText>
+        <p className="cormorant-garamond text-[#38372D] font-medium md:text-5xl text-[36px] mt-26">
+          What to wear?
+        </p>
+      </RevealText>
       <section className="w-full bg-[#F8F1E6] py-10 md:py-14 overflow-hidden">
         <div className="w-full pl-3 md:pl-[120px] pr-3 md:pr-0">
           {/* Event Cards */}
@@ -188,21 +189,18 @@ export default function Wear() {
           }
         `}</style>
       </section>
-
-      <p className="text-center cormorant-garamond text-[#38372D] font-medium text-[18px] md:text-xl mt-6">
-        Venue & travel
-      </p>
-      <p className="cormorant-garamond text-[#38372D] font-medium md:text-5xl text-[36px] mt-3">
-        Getting to Hua Hin
-      </p>
-
+      <RevealText>
+        <p className="text-center cormorant-garamond text-[#38372D] font-medium text-[18px] md:text-xl mt-6">
+          Venue & travel
+        </p>
+        <p className="cormorant-garamond text-[#38372D] font-medium md:text-5xl text-[36px] mt-3">
+          Getting to Hua Hin
+        </p>
+      </RevealText>
       <section className="w-full bg-[#F8F1E6] py-10 md:py-14">
         <div className="w-full pl-3 md:pl-[120px] pr-3 md:pr-0">
           {/* Event Cards */}
-          <div
-           
-            className="flex justify-center gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:pr-[120px]"
-          >
+          <div className="flex justify-center gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:pr-[120px]">
             <div className="flex-none w-[98%]  lg:w-[calc((100%-36px)/3)] snap-start">
               <div className="h-full overflow-hidden border border-[#E4DDCF] bg-[#FCF9F1] text-[#514B3D]">
                 {/* Image */}
@@ -260,24 +258,28 @@ export default function Wear() {
                   </div>
 
                   <div className="flex md:flex-col-1 flex-col-2 gap-4 pt-3 pb-5">
-                   <a
-  href="https://maps.app.goo.gl/BEa8UXjhzofacxjN8"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="bg-[#6F7558] rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#FBF7EF] inline-block"
->
-  Google Maps
-</a>
                     <a
-  href="https://www.avanihotels.com/en/hua-hin/gallery"
-  target="_blank"
-  rel="noopener noreferrer" className="border-[#6F7558] border-1 rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#6F7558]">
+                      href="https://maps.app.goo.gl/BEa8UXjhzofacxjN8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-[#6F7558] rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#FBF7EF] inline-block"
+                    >
+                      Google Maps
+                    </a>
+                    <a
+                      href="https://www.avanihotels.com/en/hua-hin/gallery"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border-[#6F7558] border-1 rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#6F7558]"
+                    >
                       Resort gallery
                     </a>
-                 <a
-  href="https://www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort+Thailand"
-  target="_blank"
-  rel="noopener noreferrer" className="border-[#6F7558] border-1 rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#6F7558]">
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Avani%2B+Hua+Hin+Resort+Thailand"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border-[#6F7558] border-1 rounded-full md:px-8 px-4 py-1.5 md:py-2.5 text-[11px] md:text-[14px] cormorant-garamond text-[#6F7558]"
+                    >
                       Resort directions
                     </a>
                   </div>
@@ -289,15 +291,21 @@ export default function Wear() {
       </section>
 
       <section className="w-full bg-[url('/assets/rsvp_bg.webp')] bg-no-repeat bg-cover py-10 md:py-30 mt-15">
-        <div className="flex flex-col items-center">
-          <img src="/assets/logo.png" alt="img" className="w-20 object-cover" />
-        </div>
-        <p className="text-center italic cormorant-garamond text-[#38372D] font-medium md:text-5xl text-[36px] mt-3">
-          See you by the sea
-        </p>
-        <p className="text-center cormorant-garamond text-[#3A4650] font-semibold text-[18px] md:text-xl mt-6">
-          Kindly confirm your presence
-        </p>
+        <RevealText>
+          <div className="flex flex-col items-center">
+            <img
+              src="/assets/logo.png"
+              alt="img"
+              className="w-20 object-cover"
+            />
+          </div>
+          <p className="text-center italic cormorant-garamond text-[#38372D] font-medium md:text-5xl text-[36px] mt-3">
+            See you by the sea
+          </p>
+          <p className="text-center cormorant-garamond text-[#3A4650] font-semibold text-[18px] md:text-xl mt-6">
+            Kindly confirm your presence
+          </p>
+        </RevealText>
         <div className="flex flex-col-1 justify-center pt-3 pb-5 mt-2">
           <button
             type="button"

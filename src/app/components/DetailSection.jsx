@@ -1,3 +1,7 @@
+"use client";
+
+import RevealText from "./RevealText";
+
 export default function DetailSection() {
   return (
     <>
@@ -13,6 +17,7 @@ export default function DetailSection() {
           alt="icon"
           className="md:w-55 w-22 md:hidden"
         />
+         <RevealText>
         <div className="text-center md:mt-0 mt-10">
           <h2 className=" flex  justify-center items-center  font-semibold md:gap-6 text-[#38372D] text-4xl md:text-5xl lg:text-[50px]">
             ॐ
@@ -49,6 +54,7 @@ export default function DetailSection() {
             our day special.
           </p>
         </div>
+        </RevealText>
         <img
           src="/assets/side_element2.png"
           alt="icon"

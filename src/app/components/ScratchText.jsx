@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
 
+
+import RevealText from "./RevealText";
 export default function ScratchText({ onReveal }) {
   const canvasRef = useRef(null);
   const onRevealRef = useRef(onReveal);
@@ -381,10 +383,11 @@ export default function ScratchText({ onReveal }) {
 
   return (
     <>
+     <RevealText>
       <p className="cormorant-garamond text-[#38372D] font-medium md:text-5xl text-[36px]">
         A note from us
       </p>
-  
+  </RevealText>
 
   {/* <div
   className="relative block w-full max-w-[670px] overflow-hidden rounded-md select-none mx-auto mt-10 h-[330px] md:h-auto md:aspect-[670/430]"

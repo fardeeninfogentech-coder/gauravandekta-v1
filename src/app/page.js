@@ -8,10 +8,10 @@ import MarriageCountdown from "./components/MarriageCountdown";
 import Itinerary from "./components/Itinerary";
 import Wear from "./components/Wear";
 import DoorOpening from "./components/DoorOpening";
+import RevealText from "./components/RevealText";
 // import IntroVideo from "./components/IntroVideo";
 export default function Home() {
-
- const audioRef = useRef(null);
+  const audioRef = useRef(null);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -55,13 +55,9 @@ export default function Home() {
     };
   }, [started]);
 
-
-
-
-
   return (
     <div className="flex flex-col flex-1 items-center justify-center">
-       <button
+      <button
         onClick={(e) => {
           e.stopPropagation();
           started ? toggleMusic() : startMusic();
@@ -71,17 +67,28 @@ export default function Home() {
         {playing ? "⏸" : "▶"}
       </button>
 
-      <audio ref={audioRef} src="/assets/song.mp3" loop preload="auto" playsInline />
-{/* <IntroVideo/> */}
-<DoorOpening>
-      <Hero />
-      <DetailSection />
-      <div className="py-10 bg-[#F8F2E7] w-full flex flex-col items-center">
-        <ScratchText />
-        <MarriageCountdown />
-        <Itinerary />
-        <Wear />
-      </div>
+      <audio
+        ref={audioRef}
+        src="/assets/song.mp3"
+        loop
+        preload="auto"
+        playsInline
+      />
+      {/* <IntroVideo/> */}
+      <DoorOpening>
+        <Hero />
+        <DetailSection />
+        <div className="py-10 bg-[#F8F2E7] w-full flex flex-col items-center">
+          <ScratchText />
+              <RevealText>
+
+                <MarriageCountdown />
+              </RevealText>
+          
+          
+          <Itinerary />
+          <Wear />
+        </div>
       </DoorOpening>
     </div>
   );
