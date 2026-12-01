@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -24,10 +23,8 @@ export default function DoorOpening({ children }) {
         // Hide after fully opening
         setTimeout(() => {
           setIsHidden(true);
-        }, 2200);
-
-      }, 800);
-
+        }, 2500);
+      }, 1200);
     }, 300);
   };
 
@@ -46,25 +43,19 @@ export default function DoorOpening({ children }) {
       >
         {/* LEFT DOOR */}
         <div
-          className="absolute left-0 top-0 h-full w-1/2 transition-transform duration-[1100ms] ease-in-out"
+          className="absolute left-0 top-0 h-full w-1/2 transition-transform duration-[2000ms] ease-in-out"
           style={{
             backgroundImage: "url('/assets/wedding-door.jpeg')",
             backgroundSize: "200% 100%",
             backgroundPosition: "left center",
             backgroundRepeat: "no-repeat",
             transformOrigin: "left center",
-            // transform:
-            //   doorStage === 0
-            //     ? "rotateY(0deg)"
-            //     : doorStage === 1
-            //     ? "rotateY(45deg)"
-            //     : "rotateY(110deg)",
             transform:
-  doorStage === 0
-    ? "rotateY(0deg)"
-    : doorStage === 1
-    ? "rotateY(-45deg)"
-    : "rotateY(-110deg)",
+              doorStage === 0
+                ? "rotateY(0deg)"
+                : doorStage === 1
+                  ? "rotateY(-45deg)"
+                  : "rotateY(-110deg)",
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
             boxShadow: "inset -10px 0 25px rgba(0,0,0,0.3)",
@@ -73,26 +64,20 @@ export default function DoorOpening({ children }) {
 
         {/* RIGHT DOOR */}
         <div
-          className="absolute right-0 top-0 h-full w-1/2 transition-transform duration-[1100ms] ease-in-out"
+          className="absolute right-0 top-0 h-full w-1/2 transition-transform duration-[2000ms] ease-in-out"
           style={{
             backgroundImage: "url('/assets/wedding-door.jpeg')",
             backgroundSize: "200% 100%",
             backgroundPosition: "right center",
             backgroundRepeat: "no-repeat",
             transformOrigin: "right center",
-            // transform:
-            //   doorStage === 0
-            //     ? "rotateY(0deg)"
-            //     : doorStage === 1
-            //     ? "rotateY(-45deg)"
-            //     : "rotateY(-110deg)",
 
             transform:
-  doorStage === 0
-    ? "rotateY(0deg)"
-    : doorStage === 1
-    ? "rotateY(45deg)"
-    : "rotateY(110deg)",
+              doorStage === 0
+                ? "rotateY(0deg)"
+                : doorStage === 1
+                  ? "rotateY(45deg)"
+                  : "rotateY(110deg)",
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
             boxShadow: "inset 10px 0 25px rgba(0,0,0,0.3)",
@@ -104,9 +89,7 @@ export default function DoorOpening({ children }) {
           onClick={handleOpen}
           disabled={isOpening}
           className={`absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 transition-all duration-500 ${
-            isOpening
-              ? "scale-90 opacity-0"
-              : "scale-100 opacity-100"
+            isOpening ? "scale-90 opacity-0" : "scale-100 opacity-100"
           }`}
         >
           {/* LOGO */}
