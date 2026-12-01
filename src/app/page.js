@@ -7,7 +7,8 @@ import ScratchText from "./components/ScratchText";
 import MarriageCountdown from "./components/MarriageCountdown";
 import Itinerary from "./components/Itinerary";
 import Wear from "./components/Wear";
-import IntroVideo from "./components/IntroVideo";
+import DoorOpening from "./components/DoorOpening";
+// import IntroVideo from "./components/IntroVideo";
 export default function Home() {
 
  const audioRef = useRef(null);
@@ -71,7 +72,8 @@ export default function Home() {
       </button>
 
       <audio ref={audioRef} src="/assets/song.mp3" loop preload="auto" playsInline />
-<IntroVideo/>
+{/* <IntroVideo/> */}
+<DoorOpening>
       <Hero />
       <DetailSection />
       <div className="py-10 bg-[#F8F2E7] w-full flex flex-col items-center">
@@ -80,6 +82,7 @@ export default function Home() {
         <Itinerary />
         <Wear />
       </div>
+      </DoorOpening>
     </div>
   );
 }
