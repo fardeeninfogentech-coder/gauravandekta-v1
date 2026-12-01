@@ -103,7 +103,7 @@ export default function DoorOpening({ children }) {
 
           {/* OPEN TEXT */}
           <div className="text-center text-[#635638]">
-            <span className="block text-[16px] font-semibold tracking-[2px] cormorant-garamond">
+            <span className="block text-[16px] font-semibold tracking-[1px] cormorant-garamond">
               ✦ TAP TO OPEN ✦
             </span>
           </div>
