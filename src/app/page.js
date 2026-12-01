@@ -76,19 +76,20 @@ export default function Home() {
       />
       {/* <IntroVideo/> */}
       <DoorOpening>
-        <Hero />
-        <DetailSection />
-        <div className="py-10 bg-[#F8F2E7] w-full flex flex-col items-center">
-          <ScratchText />
+        {(showText) => (
+          <>
+            <Hero showText={showText} />
+            <DetailSection />
+            <div className="py-10 bg-[#F8F2E7] w-full flex flex-col items-center">
+              <ScratchText />
               <RevealText>
-
                 <MarriageCountdown />
               </RevealText>
-          
-          
-          <Itinerary />
-          <Wear />
-        </div>
+              <Itinerary />
+              <Wear />
+            </div>
+          </>
+        )}
       </DoorOpening>
     </div>
   );
