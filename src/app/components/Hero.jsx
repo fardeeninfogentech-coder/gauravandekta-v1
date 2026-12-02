@@ -14,7 +14,7 @@ export default function Hero({ showText = false }) {
         <div className="absolute inset-x-0 top-5 md:top-20 lg:top-50 flex flex-col items-center text-center">
           {showText && (
             <>
-              <motion.span
+              {/* <motion.span
                 initial={{
                   clipPath: "inset(-10% 100% -10% -10%)",
                 }}
@@ -26,7 +26,20 @@ export default function Hero({ showText = false }) {
                   ease: "linear",
                 }}
                 className="block w-fit mx-auto"
-              >
+              > */}
+              <motion.span
+  initial={{
+    clipPath: "inset(-15% 110% -15% -10%)",
+  }}
+  animate={{
+    clipPath: "inset(-15% -25% -15% -10%)",
+  }}
+  transition={{
+    duration: 3,
+    ease: "linear",
+  }}
+  className="block w-fit mx-auto overflow-visible"
+>
                 <h2 className="md:mt-6 mt-2 flex flex-col items-center md:gap-6 text-[#3D4A52] text-4xl md:text-5xl lg:text-[80px] font-semibold md:font-medium">
                   <span className="pt-serif-regular italic">Gaurav</span>
                   <span className="pt-serif-regular text-2xl md:text-4xl lg:text-7xl italic px-2">
