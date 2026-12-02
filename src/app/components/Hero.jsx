@@ -27,7 +27,7 @@ export default function Hero({ showText = false }) {
                 }}
                 className="block w-fit mx-auto"
               > */}
-              <motion.span
+              {/* <motion.span
   initial={{
     clipPath: "inset(-15% 110% -15% -10%)",
   }}
@@ -47,7 +47,38 @@ export default function Hero({ showText = false }) {
                   </span>
                   <span className="pt-serif-regular italic">Ekta</span>
                 </h2>
-              </motion.span>
+              </motion.span> */}
+
+
+
+<motion.span
+  initial={{
+    clipPath: "inset(-20% 110% -20% -10%)",
+  }}
+  animate={{
+    clipPath: "inset(-20% -35% -20% -10%)",
+  }}
+  transition={{
+    duration: 3,
+    ease: "linear",
+  }}
+  className="block w-fit mx-auto overflow-visible"
+>
+  <h2 className="md:mt-6 mt-2 flex flex-col items-center md:gap-6 text-[#3D4A52] text-4xl md:text-5xl lg:text-[80px] font-semibold md:font-medium">
+    <span className="pt-serif-regular italic inline-block pr-3">
+      Gaurav
+    </span>
+
+    <span className="pt-serif-regular text-2xl md:text-4xl lg:text-7xl italic px-2">
+      &
+    </span>
+
+    <span className="pt-serif-regular italic inline-block pr-3">
+      Ekta
+    </span>
+  </h2>
+</motion.span>
+
 
               <div className="flex items-center justify-center gap-3 md:py-7 lg:py-10 py-7">
                 {[1, 2, 3, 4, 5].map((item) => (
